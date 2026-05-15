@@ -1,26 +1,159 @@
-%------------PREAMBLE
+\documentclass[12pt,a4paper]{article}
 \include{preamble}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{mathtools}
+\usepackage{pgfplots}
+\usepackage{wrapfig}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{bbm}
+\usepackage[thinc]{esdiff}
 \usepackage{morefloats}
-%---------------------------
-                                          
-\begin{document}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
 
+\begin{document}
 %---------------------------TITLE PAGE
-\include{cover}
+\noindent Complex Systems - James Madrisa (Draft Report)
+\\ Formatting to be fixed for Final Report
+\pagebreak
 %---------------------------
 
 %---------------------------TABLE OF CONTENTS
-\tableofcontents
+%\tableofcontents
+\noindent (Insert Table of Contents in Final Report)
+\pagebreak
 %---------------------------
 
 %---------------------------MAIN BODY
-\input{chapter1}
+\noindent Answers to the questions (reformatted into a report-like format in final report) \\
+
+\noindent \textbf{Question 1} \\
+With scale invariance, the system “looks the same” even when zooming in or out of it. Power laws follow a similar definition, where one variable changes proportionally to a second variable to some fixed exponent.
+
+Its similarity can be connected mathematically. Under scale invariance, for a system that is observed by a function $f(x)$ (where $x$ is the system’s input and $f$ is the output), scaling the input should only scale the output by some factor. More specifically, if the input $x$ changes to $\lambda x$, where $\lambda$ is the scale, its output should be defined by a relationship, 
+$$f(\lambda x)=g(\lambda)f(x),$$
+where $g(\lambda)$ is the required factor to make the system “look the same”. Scaling twice should therefore attain:
+$$f(\lambda_1 \lambda_2 x)=f(\lambda_1 (\lambda_2 x))=g(\lambda_1 )f(\lambda_2 x)=g(\lambda_1 )g(\lambda_2 )f(x).$$
+However, from a different perspective, we can also see that
+$$f(\lambda_1 \lambda_2 x)=f((\lambda_1 \lambda_2 )x)=g(\lambda_1 \lambda_2 )f(x),$$
+which means that
+$$g(\lambda_1 \lambda_2 )=g(\lambda_1 )g(\lambda_2 ).$$
+The solution to this functional equation can only be in the form,
+$$g(\lambda)=\lambda^\alpha,$$
+which reads as the scale, $\lambda$, being put to some fixed exponent $\alpha$. Therefore, it must be true that the system’s output must be proportional to the input to some exponent, i.e. it follows the power-law. \\
+
+\noindent \textbf{Question 2} \\
+The Bak-Tang-Wiesenfeld Model satisfies the properties required for a system to exhibit self-organising criticality; overtime, as the system produces more avalanches, the proportion of smaller avalanches (so only one or a few sites topple) will be much greater than the proportion of larger ones (where many sites topple). This means that the distribution of the number of topples for each time step will exhibit power-law behaviours. Since the system reaches this distribution automatically without the need to change the parameters of the system, it therefore exhibits self-organising criticality. \\
+
+\noindent \textbf{Question 3} \\
+It is important for the table to have finite boundaries to allow the system to stabilise. If an infinitely-sized lattice were used with sand dropping on a finite subset of the lattice, the sand can accumulate in the finite subset and spread out over the infinitely-sized lattice forever once the subset begins to topple. For lattices with finite size, the boundaries remove the sand grain’s ability to spread out and absorb any excess sand grains at the boundary. By absorbing the sand, the table can stabilize overtime. \\
+
+\noindent \textbf{Question 4} \\
+Given that the sytem’s distribution of topples will exhibit power-law behaviours, it is anticipated that the number of piles with a height of 3 will be less than the number with a height of 2, 1 or 0. Moreover, since topples are not extremely common, it is unlikely that many piles will have a height of 0 or 1, so it is expected that the average sand pile height will be between 2 to 2.5. \\
+
+\noindent Since the Bak-Tang-Wiesenfeld model is stochastic in nature where sand is continually added each time, the system could reach a steady state. Moreover, the statistics around its averages (such as average sand pile height) may have a convergent distribution. \\
+
+\noindent To test this, the model is simulated using Python to determine the average height overtime and its distribution. \\
+
+\noindent \textbf{Question 5} \\
+A system is in steady state when the system’s properties do not change overtime, which includes metrics such as average site pile height or average avalanche length in the Bak-Tang-Wiesenfeld model. A statistically stationary state is where the system’s probability distributions do not change overtime, such as the distribution of topples overtime in the BTW model. On the other hand, an equilibrium state refers to the system having a balance of net inputs with net outputs. In the BTW model, this is where the system strikes a balance between the sand added in each time step and the sand removed at the lattice boundaries. \\
+
+\noindent In the BTW model, it is anticipated that the model reaches a statistically stationary state and not an equilibrium state. The stochastic nature of the model enables it to likely have convergent distributions, meaning that it can reach a statistically stationary state. On the other hand, the model will not reach an equilibrium state, since the net outputs can vary depending on the heights of each sand pile overtime. To characterise the statistically stationary state, we can observe the number of topples needed to go from an unstable to stable state in each time step for instance. Other measures can include: the distribution of the number of sites that have been toppled, the distribution of the number of sand grains that have toppled off the lattice, or the distribution of the length of the avalanche. \\
+
+\noindent \textbf{Question 6} \\
+When it comes to ergodicity, a system is ergodic whenever the system explores all allowed stable states constrained to its initialisation (i.e. it goes to a convergent probability distribution). For the BTW model, since the system reaches its distributions automatically without the need to change the parameters of the system, the system will likely be ergodic. This means that the distributions of metrics such as the number of topples, area, loss and length will converge to a set distribution no matter the initial heights of the sand pile. \\
+
+\noindent By extension, it implies that sampling an ensemble of systems will have the same effect as sampling a system overtime, as both will reach a point where they converge to that set distribution. From an application perspective, sampling an ensemble of systems will be more computationally expensive than by simple sampling a system overtime; this is because sampling an ensemble of systems requires a repeatedly simulating the model multiple times, when it can be done just once if simply sampling a system overtime. \\
+
+\noindent \textbf{Question 7} \\
+Before looking at the distributions we assume an $L^2$ norm for the measurement of length. This is because the spread of sand from a site's topple expands radially. \\
+
+\noindent The distributions for topples, area, loss and length are all power-laws, which is evident for the histogram of each metric. See Figures \ref{fig:hist_topples_50x50_grid} - \ref{fig:hist_length_50x50_grid}. \\
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{hist_topples_50x50_grid.png}
+    \caption{Histogram of topples in one simulation of a 50x50 grid}
+    \label{fig:hist_topples_50x50_grid}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{hist_area_50x50_grid.png}
+    \caption{Histogram of area in one simulation of a 50x50 grid}
+    \label{fig:hist_area_50x50_grid}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{hist_loss_50x50_grid.png}
+    \caption{Histogram of loss in one simulation of a 50x50 grid}
+    \label{fig:hist_loss_50x50_grid}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{hist_length_50x50_grid.png}
+    \caption{Histogram of length in one simulation of a 50x50 grid}
+    \label{fig:hist_length_50x50_grid}
+\end{figure}
+
+\noindent \textbf{Question 8} \\
+After taking log transformations of each metric, there is a strong pair-wise positive linear correlation between topples, area and length. It makes sense that these three metrics have pair-wise linear correlations, since a greater number of topples means that the sand is more likely to spread out (i.e. increase area and length). Loss has a weaker correlation between the other metrics, as the location of the initial topple (so where the sand grain dropped) has a greater influence on sand falling off the lattice boundaries. See Figure \ref{fig:stat_scaled_50x50_grid}. (provide statistics of fit for 50x50 grid in final report) \\
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{stat_scaled_50x50_grid.png}
+    \caption{Correlation between metrics on a 50x50 grid}
+    \label{fig:stat_scaled_50x50_grid}
+\end{figure}
+
+\noindent \textbf{Question 9} \\
+The entries in the toppling matrix $\Delta(\mathbf{x},\mathbf{y})$ represents the flow of sand grains from a site $\mathbf{x} \in L$ to a site $\mathbf{y} \in L$. More specifically: \begin{itemize}
+    \item Condition (4a) tells us that the flow of grains from site $\mathbf{x}$ to $\mathbf{y}$ must be non-negative, i.e. the number of grains gained from a topple from a site $\mathbf{x}$ to a different site $\mathbf{y}$ will be at least 0. It will be greater than 0 whenever the grains are allowed to flow into that different site. Additionally, the equality tells us that this flow is symmetric.
+    \item Condition (4b) tells us that a topple from an unstable site $\mathbf{x}$ will result in a negative flow of grains from that site, i.e. that site will lose sand grains.
+    \item Condition (4c) tells us that the total change in sand grains after a topple from site $\mathbf{x}$ will not result in a net gain of sand grains across the whole lattice.
+    \item Condition (4d) tells us that the sand grains will dissipate throughout parts or all of the lattice. This is an important step to ensure self-organized criticality behaviours for the model.
+\end{itemize}
+
+\noindent \textbf{Question 10} \\
+In the Bak-Tang-Wiesenfeld model, the toppling matrix is more specifically defined as:
+$$
+\Delta(\mathbf{x},\mathbf{y}) = 
+\begin{cases}
+    -2d, &\mathbf{x}=\mathbf{y} \\
+    1, &\mathbf{x}, \mathbf{y}\text{ are nearest neighbours} \\
+    d, &\text{otherwise}
+\end{cases},
+$$
+where $d$ is the number of dimensions of the model. Here, we are dealing with a 2-dimensional sand pile, making $d=2$. So,
+$$
+\Delta(\mathbf{x},\mathbf{y}) = 
+\begin{cases}
+    -4, &\mathbf{x}=\mathbf{y} \\
+    1, &\mathbf{x}, \mathbf{y}\text{ are nearest neighbours} \\
+    d, &\text{otherwise}
+\end{cases}.
+$$
+The first case shows that the topple site will lose 4 sand grains. The second case shows that the sites immediately left, right, above and below of the topple site will gain 1 grain of sand. The third case indicates that all other sites will have no change to the number of grains of sand after the topple. \\
+
+\noindent Condition (4a) is satisfied via the second and third cases, condition (4b) is satisfied through the first case, and conditions (4c) and (4d) are satisfied through all three cases. \\
+
+\noindent Additionally, the stability threshold is k=4. \\
+
+\noindent \textbf{Question 11} \\
+\noindent \textbf{Question 12} \\
+\pagebreak
 %---------------------------
 
 %---------------------------APPENDICES
-\begin{appendices}
- \input{appendix1}
-\end{appendices}
+\noindent (Insert Appendix in Final Report)
+\pagebreak
 %---------------------------
 
 %---------------------------BIBLIOGRAPHY
