@@ -1,6 +1,9 @@
+\documentclass[a4paper,11pt,oneside]{report} %book format on A4 paper with size 12 font
+
 %------------PREAMBLE
-\include{preamble}
-\usepackage{morefloats}
+\input{preamble}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
 %---------------------------
                                           
 \begin{document}
@@ -10,17 +13,18 @@
 %---------------------------
 
 %---------------------------TABLE OF CONTENTS
+\pagenumbering{roman}
 \tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
 %---------------------------
 
 %---------------------------MAIN BODY
 \input{chapter1}
-%---------------------------
-
-%---------------------------APPENDICES
-\begin{appendices}
- \input{appendix1}
-\end{appendices}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
 %---------------------------
 
 %---------------------------BIBLIOGRAPHY
